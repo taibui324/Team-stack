@@ -1,13 +1,11 @@
 ---
 name: evidence-driven-testing
 description: >
-  Records visual proof while testing UI behavior — the agent tests the app
-  hands-on via computer use while a screen recording with structured
-  test/assertion annotations captures the session — then posts the video and a
-  results summary to the requested destination. Use when changed runtime
-  behavior needs observable verification, including
-  headless environments (scripted screenshots and probes) and non-UI changes
-  (measured numbers, output pairs).
+  Use when a change alters runtime behavior in a UI, CLI, API, or script and
+  needs proof: the failure before the fix and the success after. Produces
+  output pairs or measured numbers for non-UI changes, scripted screenshots
+  for headless runs, and an annotated screen recording for interactive UI
+  testing, then posts the results to the requested destination.
 compatibility: Screen-recording path requires a GUI environment the agent can drive — built-in computer use, or the cua-driver CLI (trycua/cua) when the harness has no computer-use tools — plus an authenticated browser session for the app under test. The bundled recorder (scripts/evidence.py) runs on Linux (X11 via x11grab, Wayland via wf-recorder), macOS (avfoundation, needs Screen Recording permission) and Windows (gdigrab) and needs Python 3 plus ffmpeg + ffprobe built with libx264 and the ass filter. The headless helper requires Bash, Node 20+, npm, and Chromium system libraries; it installs Playwright outside the target project. Posting evidence requires gh (GitHub CLI) or equivalent.
 metadata:
   version: "1.2"

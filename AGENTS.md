@@ -20,12 +20,14 @@ this repo and can be copied into other repos with their checks and conventions.
 2. **Build.** Use `/code-structure` when extracting shared operations or
    choosing boundaries. Follow the project's existing architecture; the
    service layer pattern is a default for projects without a convention.
-3. **Prove.** Run relevant checks. Use `/evidence-driven-testing` for changed
-   runtime behavior: record the failure before fixing it and the success
-   afterward. For documentation, inspect the changed instructions and verify
+3. **Prove.** Run relevant checks. Load `/evidence-driven-testing` for every
+   change to runtime behavior, including scripts, CLIs, and APIs, not only UI:
+   record the failure before fixing it and the success afterward. Running
+   tests by hand does not replace the skill. For documentation, inspect the changed instructions and verify
    runnable examples and links as applicable.
 4. **Ship.** Open the PR with evidence appropriate to the change. Use
-   `/before-and-after` when screenshots help; use output pairs for CLI changes.
+   `/before-and-after` for every change to UI, images, diagrams, or other
+   rendered output; use output pairs for CLI changes.
    Run `/claude-review` for code or executable workflow changes, or when
    requested. Aim for **a fresh Claude Code Review of the current commit with
    zero Important findings and no unresolved Important threads**. Stop at the
@@ -82,8 +84,8 @@ wrote or changed, not to prose you didn't touch.
 5. Push (`git push -u origin <branch>`; after rebasing an already-pushed
    branch, `--force-with-lease`).
 6. Open the PR. The body must explain what changed, how it was tested (every
-   claim backed by evidence), before/after proof, and any risks or follow-up
-   work. Run the title and body through `/unslop` before posting.
+   claim backed by evidence), before/after proof, which evidence skills ran
+   (or why each did not apply), and any risks or follow-up work. Run the title and body through `/unslop` before posting.
 7. Run `/claude-review` when applicable, with the success and stopping
    conditions above.
 8. End by presenting the PR URL.

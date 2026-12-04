@@ -66,7 +66,9 @@ cp -r new-feature code-structure evidence-driven-testing before-and-after claude
 
 ### The workflow file
 
-The skills work alone, but the workflow lives in `AGENTS.md`. Copy it into the root of the repo you want the agent to work in, and replace the "Checks in this repo" section with that repo's checks. Cursor and Codex read `AGENTS.md` from the repo root. Claude Code reads `CLAUDE.md`, so add a `CLAUDE.md` that contains `@AGENTS.md`.
+The skills work alone, but the workflow lives in `AGENTS.md`. Copy it into the root of the repo you want the agent to work in, and replace the "Checks in this repo" section with that repo's checks. Cursor, Codex, and recent Claude Code versions read `AGENTS.md` from the repo root. If your Claude Code version doesn't, add a `CLAUDE.md` that contains `@AGENTS.md`.
+
+`AGENTS.md` names skills like `/evidence-driven-testing`, but it can't load them. Install the skills too, or the agent will skip those steps or improvise them. This repo links them under `.claude/skills/`, so Claude Code sessions here find them without an install.
 
 Once installed, agents pick skills by their descriptions. In Claude Code you can also call one directly, for example `/new-feature` or `/claude-review`.
 
@@ -74,6 +76,7 @@ Once installed, agents pick skills by their descriptions. In Claude Code you can
 
 ```
 AGENTS.md                    workflow and multi-agent rules
+.claude/skills/              symlinks to each skill folder so Claude Code finds them in this repo
 new-feature/                 SKILL.md
 code-structure/              SKILL.md
 evidence-driven-testing/     SKILL.md, scripts/evidence.py, scripts/run-playwright.sh, scripts/playwright/
