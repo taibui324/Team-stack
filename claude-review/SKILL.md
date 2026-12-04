@@ -14,7 +14,7 @@ project's checks and your judgment; it does not approve or block the PR.
 ## Inputs
 
 - PR number. Infer it from the current task when omitted.
-- `--max-iterations N`, a positive integer, defaults to 5 review cycles.
+- `--max-iterations N`, a positive integer, defaults to 2 review cycles.
 
 Stay inside the user's authorization and task scope. A read-only review
 request does not authorize code edits or posting comments. Keep your own
