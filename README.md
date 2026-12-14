@@ -1,14 +1,12 @@
-# rstack
+# Team-stack
 
-rstack is [@michaelshimeles](https://github.com/michaelshimeles)'s agent development stack: six [agent skills](https://code.claude.com/docs/en/skills) and an [`AGENTS.md`](AGENTS.md) workflow that tells a coding agent how to take a change from a clean branch to a reviewed pull request. It is written for Claude Code, Cursor, Codex, and other agents that load `SKILL.md` folders.
-
-[![skills.sh](https://skills.sh/b/michaelshimeles/rstack)](https://skills.sh/michaelshimeles/rstack)
+Team-stack is an agent development stack forked from [@michaelshimeles](https://github.com/michaelshimeles)'s [rstack](https://github.com/michaelshimeles/rstack): six [agent skills](https://code.claude.com/docs/en/skills) and an [`AGENTS.md`](AGENTS.md) workflow that tells a coding agent how to take a change from a clean branch to a reviewed pull request. It is written for Claude Code, Cursor, Codex, and other agents that load `SKILL.md` folders.
 
 Use it if you want an agent to work in its own worktree, follow your project's architecture, prove each change with evidence, and stop only when Claude Code Review finds no Important issues in the PR. Copy `AGENTS.md` into another repo and swap in that repo's checks.
 
 ## The workflow
 
-![rstack workflow diagram: a task request goes through Isolate (/new-feature), Build (/code-structure), Prove (/evidence-driven-testing), and Ship, where /claude-review re-runs Claude Code Review until the PR has no Important findings or hits a stop condition](docs/assets/workflow.png)
+![Team-stack workflow diagram: a task request goes through Isolate (/new-feature), Build (/code-structure), Prove (/evidence-driven-testing), and Ship, where /claude-review re-runs Claude Code Review until the PR has no Important findings or hits a stop condition](docs/assets/workflow.png)
 
 To edit the diagram, open [`docs/assets/workflow.excalidraw`](docs/assets/workflow.excalidraw) on [excalidraw.com](https://excalidraw.com).
 
@@ -48,7 +46,7 @@ To edit the diagram, open [`docs/assets/workflow.excalidraw`](docs/assets/workfl
 The [`skills`](https://skills.sh) CLI installs to Claude Code, Cursor, Codex, and most other agents:
 
 ```bash
-npx skills add michaelshimeles/rstack
+npx skills add taibui324/Team-stack
 ```
 
 Useful flags: `--list` shows the skills without installing, `-s <name>` picks skills, `-a <agent>` picks agents (`claude-code`, `cursor`, `codex`), and `-g` installs at user level instead of project level.
@@ -58,8 +56,8 @@ Useful flags: `--list` shows the skills without installing, `-s <name>` picks sk
 Clone the repo and copy skill folders into your agent's skills directory. For Claude Code:
 
 ```bash
-git clone https://github.com/michaelshimeles/rstack.git
-cd rstack
+git clone https://github.com/taibui324/Team-stack.git
+cd Team-stack
 mkdir -p ~/.claude/skills/
 cp -r new-feature code-structure evidence-driven-testing before-and-after claude-review unslop ~/.claude/skills/
 ```
