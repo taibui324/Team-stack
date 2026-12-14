@@ -4,7 +4,7 @@ Choose the applicable parts of this workflow for the requested task. It governs
 this repo and can be copied into other repos with their checks and conventions.
 
 - Read-only reviews, explanations, and investigations need no worktree, commit,
-  PR, or Greptile run. If an investigation leads to edits, isolate those edits.
+  PR, or bot review. If an investigation leads to edits, isolate those edits.
 - Code changes use isolation, relevant architecture guidance, checks, and
   evidence of the behavior changed. Capture a failure before fixing it.
 - Small documentation edits use an isolated branch and relevant content or link
@@ -20,16 +20,19 @@ this repo and can be copied into other repos with their checks and conventions.
 2. **Build.** Use `/code-structure` when extracting shared operations or
    choosing boundaries. Follow the project's existing architecture; the
    service layer pattern is a default for projects without a convention.
-3. **Prove.** Run relevant checks. Use `/evidence-driven-testing` for changed
-   runtime behavior: record the failure before fixing it and the success
-   afterward. For documentation, inspect the changed instructions and verify
+3. **Prove.** Run relevant checks. Load `/evidence-driven-testing` for every
+   change to runtime behavior, including scripts, CLIs, and APIs, not only UI:
+   record the failure before fixing it and the success afterward. Running
+   tests by hand does not replace the skill. For documentation, inspect the changed instructions and verify
    runnable examples and links as applicable.
 4. **Ship.** Open the PR with evidence appropriate to the change. Use
-   `/before-and-after` when screenshots help; use output pairs for CLI changes.
-   Run `/greploop` for code or executable workflow changes, or when requested.
-   Aim for **5/5 with zero unresolved actionable Greptile findings** on the
-   current commit. Stop at the configured iteration cap, a review timeout, or
-   an unavailable integration and report the actual score and remaining work.
+   `/before-and-after` for every change to UI, images, diagrams, or other
+   rendered output; use output pairs for CLI changes.
+   Run `/claude-review` for code or executable workflow changes, or when
+   requested. Aim for **a fresh Claude Code Review of the current commit with
+   zero Important findings and no unresolved Important threads**. Stop at the
+   configured iteration cap, a review timeout, or an unavailable integration
+   and report the actual severity counts and remaining work.
    Do not claim success or raise the cap automatically. Present the PR URL.
 
 Ship-beat notes:
@@ -81,10 +84,10 @@ wrote or changed, not to prose you didn't touch.
 5. Push (`git push -u origin <branch>`; after rebasing an already-pushed
    branch, `--force-with-lease`).
 6. Open the PR. The body must explain what changed, how it was tested (every
-   claim backed by evidence), before/after proof, and any risks or follow-up
-   work. Run the title and body through `/unslop` before posting.
-7. Run `/greploop` when applicable, with the success and stopping conditions
-   above. `/greploop-apps` selects the alternate trigger in that same workflow.
+   claim backed by evidence), before/after proof, which evidence skills ran
+   (or why each did not apply), and any risks or follow-up work. Run the title and body through `/unslop` before posting.
+7. Run `/claude-review` when applicable, with the success and stopping
+   conditions above.
 8. End by presenting the PR URL.
 
 Do not merge the PR unless explicitly instructed. Keep the worktree until
@@ -102,15 +105,13 @@ the PR is merged or closed.
   report that validator limitation instead of removing useful metadata.
 
 Tests use synthetic recorder input and local API fixtures. They do not prove
-native desktop capture on every OS, live uploads, or a live Greptile review.
+native desktop capture on every OS, live uploads, or a live Claude Code Review.
 Keep generated evidence under the ignored `.artifacts/` directory.
 
 ## Skill sources
 
 | Skill | Source |
 |---|---|
-| `new-feature`, `code-structure`, `evidence-driven-testing` | this repo |
+| `new-feature`, `code-structure`, `evidence-driven-testing`, `claude-review` | this repo |
 | `before-and-after` | this repo, vendored from [vercel-labs/before-and-after](https://github.com/vercel-labs/before-and-after) (or `npx skills add vercel-labs/before-and-after`) |
-| `greploop` | this repo, vendored from [greptileai/skills](https://github.com/greptileai/skills) |
-| `greploop-apps` | this repo, compatibility entrypoint requiring `greploop` |
 | `unslop` | this repo, vendored from [cursor/plugins (pstack)](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop); frontmatter edited so agents apply it unprompted (`disable-model-invocation` dropped, description scoped to text the agent writes or edits for people), body untouched |
